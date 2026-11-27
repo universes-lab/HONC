@@ -1,0 +1,43 @@
+# DRAFT ONLY. Do NOT install under .github/workflows or enable Pages
+# before the Author explicitly authorizes a public release.
+# When approved, move to .github/workflows/atlas-pages.yml.
+name: HONC Atlas - authorized manual Pages release
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Author release reference (also required in public_manifest.json)"
+        required: true
+        type: string
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: honc-atlas-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify release reference and produce allowlisted public output
+        env:
+          RELEASE_REF: ${{ inputs.reason }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          m = json.load(open('public_manifest.json', encoding='utf-8'))
+          if not m.get('publication_authorized') or m.get('author_approval_reference') != os.environ.get('RELEASE_REF'):
+              sys.exit('HOLD: author approval reference does not match the manifest')
+          PY
+          python3 tools/build_atlas.py --release
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: .build/atlas-public
+      - id: deployment
+        uses: actions/deploy-pages@v4
