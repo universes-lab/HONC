@@ -3,355 +3,300 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Один континуум: от λ до Λ · HONC</title>
+<title>Один этаж: шкала континуума от λ до Λ · HONC</title>
 <style>
-  :root{--ink:#1d2330;--muted:#5d6676;--line:#dfe3ea;--wash:#f6f7fa;--F:#0d6e6e;--A:#7b3fb0;--G:#c56a00;--O:#7c8590;--D:#1f5fae;--grey:#8a8f99}
+  :root{--ink:#1d2330;--muted:#5d6676;--line:#dfe3ea;--wash:#f6f7fa;--F:#0d6e6e;--A:#7b3fb0;--G:#b45f06;--O:#6d7480;--D:#1f5fae}
   *{box-sizing:border-box}
   body{margin:0;background:#fff;color:var(--ink);font:14px/1.4 "Segoe UI",Roboto,Arial,sans-serif}
-  header{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:flex-end;padding:12px 18px 6px}
-  h1{margin:0;font-size:20px;font-weight:650}
-  .sub{color:var(--muted);font-size:13px}
-  .lang{margin-left:auto;display:flex;gap:6px}
-  button.t{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 9px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--ink)}
+  #bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--wash);font-size:12.5px}
+  #bar .grp{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+  #bar label{color:var(--muted)}
+  #bar .sp{flex:1}
+  button.t{border:1px solid var(--line);background:#fff;border-radius:5px;padding:3px 9px;font:inherit;cursor:pointer;color:var(--ink)}
   button.t[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-  #panel{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;padding:8px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--wash);font-size:13px}
-  #panel label{color:var(--muted)}
-  #panel input[type=range]{width:260px;vertical-align:middle}
-  .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-  .read{font-variant-numeric:tabular-nums}
-  .read b{font-weight:650}
-  body.clean #panel,body.clean .lang,body.clean #notes{display:none}
+  body.shot #bar{display:none}
   svg{display:block;width:100%;height:auto}
-  svg text{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-  .st{font-weight:700}
-  #notes{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding:6px 18px 14px;font-size:12.5px;color:var(--muted)}
-  #notes b{color:var(--ink)}
-  .drawer{position:fixed;right:12px;top:60px;width:min(760px,95vw);max-height:82vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:12px 14px;display:none;z-index:5;font-size:12.5px}
+  svg text{font-family:"Segoe UI",Roboto,Arial,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+  svg text.nohalo{stroke:none}
+  .drawer{position:fixed;right:12px;top:52px;width:min(780px,95vw);max-height:84vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:12px 14px;display:none;z-index:5;font-size:12.5px}
   .drawer.on{display:block}
+  .drawer h3{margin:0 0 6px;font-size:14px}.drawer h4{margin:10px 0 4px;font-size:13px}
   .drawer table{border-collapse:collapse;width:100%}
   .drawer td,.drawer th{border-bottom:1px solid var(--line);padding:3px 5px;text-align:left;vertical-align:top}
   .x{float:right;cursor:pointer;border:none;background:none;font-size:16px}
-  @media (max-width:900px){#notes{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-  <div><h1 id="h1"></h1><div class="sub" id="sub"></div></div>
-  <div class="lang"><button class="t" id="bLang">EN</button><button class="t" id="bNum" aria-pressed="false"></button><button class="t" id="bClean"></button></div>
-</header>
-<div id="panel">
-  <div class="grp"><label id="lLam"></label><input type="range" id="lam" min="0" max="1000" step="1"><span class="read" id="lamRead"></span></div>
-  <div class="grp" id="presets"></div>
-  <div class="grp"><label id="lProbe"></label><span id="probeBtns"></span></div>
-  <div class="grp"><button class="t" id="bM" aria-pressed="true"></button></div>
+<div id="bar">
+  <div class="grp"><label id="lView"></label><button class="t" id="vFloor"></button><button class="t" id="vHuman"></button></div>
+  <div class="grp"><label id="lCal"></label><span id="cal"></span></div>
+  <span class="sp"></span>
+  <button class="t" id="bLang">EN</button><button class="t" id="bNotes"></button><button class="t" id="bShot"></button>
 </div>
-<svg id="sc" viewBox="0 0 1400 600" role="img" aria-label="scale"></svg>
-<div id="notes"></div>
-<div class="drawer" id="dNum"><button class="x" id="xNum">×</button><div id="numBody"></div></div>
+<svg id="sc" viewBox="0 0 1400 760" role="img"></svg>
+<div class="drawer" id="dNotes"><button class="x" id="xNotes">×</button><div id="notesBody"></div></div>
 
 <script>
-// ================= numbers (all in metres; sources in the "Numbers" drawer) =================
-const INV_ALPHA = 137.035999177;            // CODATA 2022, low-energy value [Ф]; 1/α = ln(Λ/λ) — hypothesis [Г]
-const LN10 = Math.log(10);
-const LP = 1.616255e-35;                    // Planck length, CODATA 2022 [Ф]
-const K = Math.exp(INV_ALPHA);              // Λ/λ = e^{1/α}
-const OBS_R = 4.4e26;                       // radius of the observable region [Ф]
-const PRESETS = [                           // λ choices that follow from sources — no artificial extremes
-  { id: 'lp',   lam: LP,            key: 'pLp' },      // book / «Код Вселенной»: λ = ℓ_P
-  { id: 'obsR', lam: OBS_R / K,     key: 'pObsR' },    // reverse reading: Λ = radius of the observable region
-  { id: 'obsD', lam: 2 * OBS_R / K, key: 'pObsD' },    // reverse reading: Λ = its diameter
+// ================= NUMBERS (metres) =================
+const INV_ALPHA = 137.035999177;              // CODATA 2022, low-energy [Ф]
+const LN10 = Math.log(10), LP = 1.616255e-35, K = Math.exp(INV_ALPHA);
+const OBS_D = 8.8e26;                          // diameter of the observable Universe [Ф]
+// Calibrations of λ (pending agreement with Claude_A). Not predictions: they fix λ by the observed size.
+const CAL = [
+  { id: 'D',  lam: OBS_D / K,     key: 'calD' },   // Λ = observable diameter (diameter to diameter, like all marks)
+  { id: 'R',  lam: OBS_D / 2 / K, key: 'calR' },   // Λ = observable radius
+  { id: 'lp', lam: LP,            key: 'calLp' },  // λ = ℓ_P («Код Вселенной»)
 ];
-const LAM_MIN = PRESETS[0].lam, LAM_MAX = PRESETS[2].lam;
-const PROBES = [
-  { id: 'hera', L: 0.43e-18, key: 'prHera' },         // ZEUS 2016: effective quark radius < 0.43·10⁻¹⁸ m (95% CL) [Ф]
-  { id: 'slac', L: 7.9e-17,  key: 'prSlac' },         // SLAC–MIT 1968–69: ħc/Q at Q² ≈ 6 GeV² [Ф]
-];
-// real objects [Ф] — typical sizes (order-of-magnitude landmarks)
+const L_PARTON = 7.9e-17;   // parton frontier: spatial resolution of SLAC–MIT DIS (1968–69), ħc/Q at Q² ≈ 6 GeV² [Ф] — to agree with Claude_A
+const L_HERA = 0.43e-18;    // notes only (ZEUS 2016)
+// characteristic sizes (diameters; human — height) [Ф]
 const OBJ = [
-  { id: 'proton', L: 0.84e-15 }, { id: 'water', L: 2.8e-10 }, { id: 'bact', L: 2e-6 },
-  { id: 'human', L: 1.7 }, { id: 'cloud', L: 1e3 }, { id: 'galaxy', L: 1e21 }, { id: 'obs', L: OBS_R },
+  { id: 'proton', L: 1.68e-15 }, { id: 'water', L: 2.8e-10 }, { id: 'drop', L: 2e-5 }, { id: 'cell', L: 1e-5 },
+  { id: 'human', L: 1.7 }, { id: 'cloud', L: 1e3 }, { id: 'earth', L: 1.274e7 }, { id: 'sun', L: 1.393e9 },
+  { id: 'galaxy', L: 1e21 }, { id: 'obs', L: OBS_D },
 ];
-// orientation landmarks for the ends of the equal intervals (reference only) [Ф]
-const REF = [
-  { id: 'everest', L: 8.8e3 }, { id: 'karman', L: 1e5 }, { id: 'earthD', L: 1.27e7 }, { id: 'moon', L: 3.84e8 },
-  { id: 'sunD', L: 1.39e9 }, { id: 'au', L: 1.5e11 }, { id: 'solar', L: 9e12 },
-];
-// HONC organizations, in units of λ
-const HONC = [
-  { id: 'quantron', r: 1,   st: 'А' },    // quantron = state of a cell, diameter 2R = λ [А]
-  { id: 'latcher',  r: 1.5, st: 'Д' },    // latcher extent along super-Z 3R = 1.5λ [Д]
-  { id: 'iso',      r: 22,  st: 'Д' },    // 1% statistical isotropy of independent axes at L/λ ≈ 22 (part_2 §3.13) [Д]
-];
+const LBL_ON_AXIS = ['proton', 'water', 'human', 'cloud', 'earth', 'sun', 'galaxy', 'obs'];
+const Lof = id => OBJ.find(o => o.id === id).L;
 
-// ================= i18n =================
+// ================= TEXT =================
 const T = {
   ru: {
-    h1: 'Один континуум: от кванта λ до края Λ',
-    sub: 'Гипотеза HONC: ln(Λ/λ) = 1/α ≈ 137,036 натуральных шагов — около 59,5 десятичных порядков. Серая зона — участок, куда эксперимент ещё не дошёл.',
-    lLam: 'условный λ:', lProbe: 'граница серой зоны:', bM: 'метры', bNum: 'Числа и источники', bClean: 'Для скриншота',
-    pLp: 'λ = ℓ_P («Код Вселенной»)', pObsR: 'Λ = радиус видимой области', pObsD: 'Λ = её диаметр',
-    prHera: 'сегодня (HERA, 2016)', prSlac: 'открытие партонов (SLAC–MIT, 1968–69)',
-    axisN: 'натуральные шаги  n = ln(L/λ)', axisK: 'десятичные порядки от λ:  L/λ = 10^k,  k = n/ln10', axisM: 'метры при выбранном λ',
-    lam: 'λ — квант пространства', Lam: 'Λ — край континуума', alpha: '1/α',
-    grey: 'серая зона', exp: 'доступно эксперименту',
-    obj: { proton: 'протон', water: 'молекула воды', bact: 'бактерия', human: 'человек', cloud: 'облако', galaxy: 'Галактика', obs: 'видимая область' },
-    gen: { water: 'молекулы воды', bact: 'бактерии' },
-    probeLbl: { hera: 'граница зондирования сегодня', slac: 'партоны обнаружены (1968–69)' },
-    probeNote: 'разрешение опыта, а не размер партона',
-    obsOut: d => `видимая область — за краем этажа (+${d} шага)`,
-    honc: { quantron: 'квантрон', latcher: 'латчер', iso: 'изотропия осей 1%' },
-    honcBand: 'первые организации HONC', honcRest: 'дальше — строение, восстанавливаемое логикой HONC',
-    rowGrey: (dn, dk) => `серая зона: Δn = ${dn} шага ≈ ${dk} порядка`,
-    rowAct: (a, b, dn, dk) => `${a} → ${b}: Δn = ${dn} ≈ ${dk} порядка`,
-    rowEq: (a, end, ref) => `отрезок длиной в серую зону от ${a}: до ${end}${ref ? ' — порядка ' + ref : ''}`,
-    ref: { everest: 'высоты Эвереста', karman: 'высоты линии Кармана', earthD: 'диаметра Земли', moon: 'расстояния до Луны', sunD: 'диаметра Солнца', au: 'расстояния до Солнца', solar: 'размера планетной системы' },
-    approx: '',
-    inset: 'первые шаги от λ (увеличено)',
-    read: (lam, lp, Lam) => `λ = ${lam} м = ${lp} ℓ_P · Λ = ${Lam} м`,
-    notes: [
-      '<b>Как читать.</b> Одна ступень шкалы — рост размера в e ≈ 2,718 раза. Натуральные шаги первичны, десятичные порядки — привычная человеку подпись (×0,4343). Длины отрезков на шкале сравнимы напрямую: равные отрезки — равные отношения размеров.',
-      '<b>Статусы.</b> <span class="st" style="color:var(--F)">[Ф]</span> — экспериментальный факт или измеренный размер; <span class="st" style="color:var(--A)">[А]</span> решение Автора; <span class="st" style="color:var(--D)">[Д]</span> выведено; <span class="st" style="color:var(--G)">[Г]</span> гипотеза; <span class="st" style="color:var(--O)">[О]</span> открыто. Факты — сплошные метки, конструкции HONC — штриховые.',
-      '<b>λ.</b> Минимальный масштаб модели HONC [А]; в метрах он не установлен. Метры на шкале — только привязка при выбранном λ. ℓ_P — значение «Кода Вселенной»; два других значения получаются, если прочитать гипотезу наоборот: край Λ не меньше видимой области [Г].',
-      '<b>Партон.</b> Опыты по глубоко-неупругому рассеянию обнаружили точечноподобные составляющие адрона. Это не измерение их диаметра: на шкале стоит пространственное разрешение опыта. Партон HONC — другое понятие, на эту метку не переносится.',
-    ],
+    lView: 'Отсчёт:', vFloor: 'от кванта λ', vHuman: 'от человека', lCal: 'калибровка λ (до согласования):', notes: 'Примечания', shot: 'Кадр для книги',
+    calD: 'Λ = диаметр набл. Вселенной', calR: 'Λ = радиус', calLp: 'λ = ℓ_P',
+    predHead: 'Предсказание HONC', predNote: 'α — постоянная тонкой структуры;  1/α = 137,036 (низкоэнергетическое значение)',
+    title: 'Один этаж иерархии вложенных континуумов: от кванта пространства λ до предельного масштаба Λ',
+    axisFloor: 'x = ln(L/λ) — натуральные шаги: один шаг = рост размера в e раз',
+    axisHuman: 'x = ln(L / L_чел) — натуральные шаги от человека',
+    axisK: 'десятичные порядки  L/λ = 10^k,  k = x/ln10', axisKH: 'десятичные порядки от человека',
+    axisM: 'метры (при выбранной калибровке λ)',
+    micro: '← микромир', macro: 'макромир →',
+    lam: 'λ — квант пространства', Lam: 'Λ — предельный масштаб континуума',
+    obj: { proton: 'протон', water: 'молекула H₂O', drop: 'капля', cell: 'клетка', human: 'человек', cloud: 'облако', earth: 'Земля', sun: 'Солнце', galaxy: 'Галактика', obs: 'наблюдаемая Вселенная' },
+    parton: 'партонный рубеж', partonNote: 'ГНР, 1968–69: разрешение ≈ 0,08 фм, не диаметр партона',
+    grey: 'серая зона', greyNote: 'недоступна эксперименту; строится логикой HONC',
+    exp: 'организация материи, установленная экспериментом и наблюдением', expShort: 'установлено экспериментом и наблюдением',
+    copy: 'тот же Δx, отложенный от Λ',
+    obsOut: d => `наблюдаемая Вселенная — за пределом Λ (+${d})`,
+    r1: (dx, dk) => `серая зона: λ → партонный рубеж   Δx = ${dx}  (${dk} десятичного порядка)`,
+    r2: (dx, Lm) => `тот же интервал от края: ${Lm} → Λ   Δx = ${dx}`,
+    r3: 'разрыв уровней одной организации:',
+    r3a: 'молекула — молекулярная физика', r3b: 'капля — поверхностное натяжение, гидродинамика', r3c: 'облако — термодинамика атмосферы',
+    r3n: (a, b, s) => `${a} + ${b} = ${s} шага`,
+    r4: (dx, dk) => `клетка → Галактика   Δx = ${dx}  (${dk} порядков)`,
+    legend: '[Ф] факт   [А] аксиома   [Г] гипотеза   [О] открытый вопрос',
+    calNote: 'Привязка λ к метрам — калибровка по наблюдаемому размеру, а не предсказание размера Вселенной.',
+    calNoteLp: 'При λ = ℓ_P предельный масштаб Λ меньше наблюдаемой Вселенной.',
   },
   en: {
-    h1: 'One continuum: from the quantum λ to the edge Λ',
-    sub: 'HONC hypothesis: ln(Λ/λ) = 1/α ≈ 137.036 natural steps — about 59.5 decimal orders. The grey zone is the stretch that experiment has not reached yet.',
-    lLam: 'conditional λ:', lProbe: 'grey-zone boundary:', bM: 'metres', bNum: 'Numbers and sources', bClean: 'For screenshot',
-    pLp: 'λ = ℓ_P (“Code of the Universe”)', pObsR: 'Λ = radius of the observable region', pObsD: 'Λ = its diameter',
-    prHera: 'today (HERA, 2016)', prSlac: 'parton discovery (SLAC–MIT, 1968–69)',
-    axisN: 'natural steps  n = ln(L/λ)', axisK: 'decimal orders from λ:  L/λ = 10^k,  k = n/ln10', axisM: 'metres for the chosen λ',
-    lam: 'λ — quantum of space', Lam: 'Λ — edge of the continuum', alpha: '1/α',
-    grey: 'grey zone', exp: 'reached by experiment',
-    obj: { proton: 'proton', water: 'water molecule', bact: 'bacterium', human: 'human', cloud: 'cloud', galaxy: 'Galaxy', obs: 'observable region' },
-    gen: { water: 'the water molecule', bact: 'the bacterium' },
-    probeLbl: { hera: 'probing limit today', slac: 'partons discovered (1968–69)' },
-    probeNote: 'resolution of the experiment, not a parton size',
-    obsOut: d => `observable region — beyond the edge of the floor (+${d} steps)`,
-    honc: { quantron: 'quantron', latcher: 'latcher', iso: '1% axis isotropy' },
-    honcBand: 'first HONC organizations', honcRest: 'beyond — structure reconstructed by HONC logic',
-    rowGrey: (dn, dk) => `grey zone: Δn = ${dn} steps ≈ ${dk} orders`,
-    rowAct: (a, b, dn, dk) => `${a} → ${b}: Δn = ${dn} ≈ ${dk} orders`,
-    rowEq: (a, end, ref) => `a segment as long as the grey zone, from ${a}: up to ${end}${ref ? ' — about the ' + ref : ''}`,
-    ref: { everest: 'height of Everest', karman: 'height of the Kármán line', earthD: 'Earth diameter', moon: 'distance to the Moon', sunD: 'Sun diameter', au: 'distance to the Sun', solar: 'size of the planetary system' },
-    approx: '',
-    inset: 'first steps from λ (magnified)',
-    read: (lam, lp, Lam) => `λ = ${lam} m = ${lp} ℓ_P · Λ = ${Lam} m`,
-    notes: [
-      '<b>How to read.</b> One step of the scale multiplies size by e ≈ 2.718. Natural steps are primary; decimal orders are the familiar reading (×0.4343). Segment lengths compare directly: equal segments mean equal size ratios.',
-      '<b>Status.</b> <span class="st" style="color:var(--F)">[F]</span> experimental fact or measured size; <span class="st" style="color:var(--A)">[A]</span> Author\'s decision; <span class="st" style="color:var(--D)">[D]</span> derived; <span class="st" style="color:var(--G)">[H]</span> hypothesis; <span class="st" style="color:var(--O)">[O]</span> open. Facts are solid marks, HONC constructions are dashed.',
-      '<b>λ.</b> The minimal scale of the HONC model [A]; its value in metres is not established. Metres on the scale are only an anchor for the chosen λ. ℓ_P is the value of “Code of the Universe”; the other two follow from reading the hypothesis backwards: the edge Λ is not smaller than the observable region [H].',
-      '<b>Parton.</b> Deep-inelastic-scattering experiments found point-like constituents of hadrons. That is not a measurement of their diameter: the scale shows the spatial resolution of the experiment. The HONC parton is a different notion and is not placed on this mark.',
-    ],
+    lView: 'Origin:', vFloor: 'from the quantum λ', vHuman: 'from a human', lCal: 'λ calibration (pending):', notes: 'Notes', shot: 'Book frame',
+    calD: 'Λ = observable diameter', calR: 'Λ = radius', calLp: 'λ = ℓ_P',
+    predHead: 'HONC prediction', predNote: 'α is the fine-structure constant;  1/α = 137.036 (low-energy value)',
+    title: 'One floor of the hierarchy of nested continua: from the quantum of space λ to the limiting scale Λ',
+    axisFloor: 'x = ln(L/λ) — natural steps: one step multiplies size by e',
+    axisHuman: 'x = ln(L / L_hum) — natural steps from a human',
+    axisK: 'decimal orders  L/λ = 10^k,  k = x/ln10', axisKH: 'decimal orders from a human',
+    axisM: 'metres (for the chosen λ calibration)',
+    micro: '← microworld', macro: 'macroworld →',
+    lam: 'λ — quantum of space', Lam: 'Λ — limiting scale of the continuum',
+    obj: { proton: 'proton', water: 'H₂O molecule', drop: 'drop', cell: 'cell', human: 'human', cloud: 'cloud', earth: 'Earth', sun: 'Sun', galaxy: 'Galaxy', obs: 'observable Universe' },
+    parton: 'parton frontier', partonNote: 'DIS, 1968–69: resolution ≈ 0.08 fm, not a parton diameter',
+    grey: 'grey zone', greyNote: 'beyond experiment; built by HONC logic',
+    exp: 'organization of matter established by experiment and observation', expShort: 'established by experiment and observation',
+    copy: 'the same Δx laid off from Λ',
+    obsOut: d => `observable Universe — beyond Λ (+${d})`,
+    r1: (dx, dk) => `grey zone: λ → parton frontier   Δx = ${dx}  (${dk} decimal orders)`,
+    r2: (dx, Lm) => `the same interval from the edge: ${Lm} → Λ   Δx = ${dx}`,
+    r3: 'gap between levels of one organization:',
+    r3a: 'molecule — molecular physics', r3b: 'drop — surface tension, hydrodynamics', r3c: 'cloud — atmospheric thermodynamics',
+    r3n: (a, b, s) => `${a} + ${b} = ${s} steps`,
+    r4: (dx, dk) => `cell → Galaxy   Δx = ${dx}  (${dk} orders)`,
+    legend: '[F] fact   [A] axiom   [H] hypothesis   [O] open question',
+    calNote: 'Anchoring λ in metres is a calibration by the observed size, not a prediction of the size of the Universe.',
+    calNoteLp: 'With λ = ℓ_P the limiting scale Λ is smaller than the observable Universe.',
   }
 };
-const STL = { ru: { 'Ф': 'Ф', 'А': 'А', 'Д': 'Д', 'Г': 'Г', 'О': 'О' }, en: { 'Ф': 'F', 'А': 'A', 'Д': 'D', 'Г': 'H', 'О': 'O' } };
-const SCOL = { 'Ф': 'var(--F)', 'А': 'var(--A)', 'Д': 'var(--D)', 'Г': 'var(--G)', 'О': 'var(--O)' };
 let lang = 'ru';
-const state = { lam: PRESETS[1].lam, probe: 'hera', metres: true };
-
-// ================= formatting =================
-const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+const state = { cal: 'D', view: 'floor' };
+const lam = () => CAL.find(c => c.id === state.cal).lam;
+const X = L => Math.log(L / lam());
+const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '' };
 const dec = (x, d) => { const s = x.toFixed(d); return lang === 'ru' ? s.replace('.', ',') : s; };
-function sci(x, d = 1) {
-  const e = Math.floor(Math.log10(x)); let m = x / Math.pow(10, e);
-  if (Number(m.toFixed(d)) >= 10) { m /= 10; return dec(m, d) + '·10' + String(e + 1).split('').map(c => SUP[c]).join(''); }
-  return dec(m, d) + '·10' + String(e).split('').map(c => SUP[c]).join('');
-}
-const pow10 = k => '10' + String(k).split('').map(c => SUP[c]).join('');
-const stTag = s => `[${STL[lang][s]}]`;
+const sup = n => String(n).split('').map(c => SUP[c] ?? c).join('');
+function sci(x, d = 1) { let e = Math.floor(Math.log10(x)), m = x / 10 ** e; if (+m.toFixed(d) >= 10) { m /= 10; e++; } return dec(m, d) + '·10' + sup(e); }
+const tag = s => '[' + (lang === 'ru' ? s : { 'Ф': 'F', 'А': 'A', 'Д': 'D', 'Г': 'H', 'О': 'O' }[s]) + ']';
+const COL = { 'Ф': 'var(--F)', 'А': 'var(--A)', 'Г': 'var(--G)', 'О': 'var(--O)', 'Д': 'var(--D)' };
 
-// ================= geometry of the drawing =================
-const X0 = 80, X1 = 1300, NMAX = INV_ALPHA;
-const nx = n => X0 + (X1 - X0) * n / NMAX;
-const nOf = L => Math.log(L / state.lam);
-const Y = { lab0: 46, band: 170, axis: 214, kAxis: 262, mAxis: 306, rows: 362 };
-const svg = document.getElementById('sc');
-const E = (tag, attrs, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; svg.appendChild(e); return e; };
-const textW = (s, size = 13) => s.length * size * 0.56;
+// ================= DRAW =================
+const svg = document.getElementById('sc'), NS = 'http://www.w3.org/2000/svg';
+const E = (tag, a, text, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (text !== undefined) e.textContent = text; parent.appendChild(e); return e; };
+const X0 = 90, X1 = 1290;
+const px = x => X0 + (X1 - X0) * x / INV_ALPHA;
+const tw = (s, f = 13) => s.length * f * 0.55;
 
 function draw() {
   const L = T[lang];
   svg.innerHTML = `<defs>
-    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#eceef2"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b9bec8" stroke-width="2.2"/></pattern>
-    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d2330"/></marker></defs>`;
-  const probe = PROBES.find(p => p.id === state.probe);
-  const nProbe = nOf(probe.L);
-  // --- grey zone and experimental region (band above the axis)
-  E('rect', { x: nx(0), y: Y.band, width: nx(nProbe) - nx(0), height: 30, fill: 'url(#hatch)', stroke: '#9aa0aa' });
-  E('text', { x: (nx(0) + nx(nProbe)) / 2, y: Y.band + 20, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 650, fill: '#3b414c' }, L.grey);
-  E('rect', { x: nx(nProbe), y: Y.band, width: X1 - nx(nProbe), height: 30, fill: '#e6f2f1', stroke: '#a9cfcc' });
-  E('text', { x: (nx(nProbe) + X1) / 2, y: Y.band + 20, 'text-anchor': 'middle', 'font-size': 14, fill: 'var(--F)' }, L.exp + ' ' + stTag('Ф'));
-  // --- main axis
-  E('line', { x1: X0, y1: Y.axis, x2: X1, y2: Y.axis, stroke: '#1d2330', 'stroke-width': 2.2 });
-  for (let n = 0; n <= 130; n += 10) {
-    E('line', { x1: nx(n), y1: Y.axis - 6, x2: nx(n), y2: Y.axis + 6, stroke: '#1d2330', 'stroke-width': 1.4 });
-    E('text', { x: nx(n), y: Y.axis + 21, 'text-anchor': 'middle', 'font-size': 13 }, String(n));
-  }
-  for (let n = 5; n < 137; n += 10) E('line', { x1: nx(n), y1: Y.axis - 3, x2: nx(n), y2: Y.axis + 3, stroke: '#1d2330' });
-  E('line', { x1: X1, y1: Y.axis - 12, x2: X1, y2: Y.axis + 12, stroke: '#1d2330', 'stroke-width': 3 });
-  E('text', { x: X1, y: Y.axis + 21, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700 }, dec(INV_ALPHA, 3));
-  E('text', { x: X1 + 8, y: Y.axis + 4, 'font-size': 12, fill: 'var(--muted)' }, '= ' + L.alpha);
-  E('text', { x: X0 - 8, y: Y.axis + 21, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--muted)' }, 'n');
-  E('text', { x: X0, y: Y.axis + 38, 'font-size': 12, fill: 'var(--muted)' }, L.axisN);
-  // --- decimal ruler (relative to λ)
-  E('line', { x1: X0, y1: Y.kAxis, x2: X1, y2: Y.kAxis, stroke: '#8a93a3' });
-  for (let k = 0; k <= 59; k += 5) {
-    const x = nx(k * LN10);
-    E('line', { x1: x, y1: Y.kAxis - 4, x2: x, y2: Y.kAxis + 4, stroke: '#8a93a3' });
-    E('text', { x, y: Y.kAxis + 17, 'text-anchor': 'middle', 'font-size': 12, fill: '#5d6676' }, pow10(k));
-  }
-  { const t = E('text', { x: X1, y: Y.kAxis + 17, 'text-anchor': 'middle', 'font-size': 12, fill: '#5d6676', 'font-weight': 650 }, '10');
-    const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); ts.setAttribute('baseline-shift', 'super'); ts.setAttribute('font-size', '9'); ts.textContent = dec(INV_ALPHA / LN10, 1); t.appendChild(ts); }
-  E('text', { x: X0, y: Y.kAxis + 33, 'font-size': 12, fill: 'var(--muted)' }, L.axisK);
-  // --- metres ruler (depends on λ)
-  if (state.metres) {
-    const e0 = Math.ceil(Math.log10(state.lam)), e1 = Math.floor(Math.log10(state.lam * K));
-    E('line', { x1: X0, y1: Y.mAxis, x2: X1, y2: Y.mAxis, stroke: '#c4c9d2', 'stroke-dasharray': '4 3' });
-    for (let e = e0; e <= e1; e++) {
-      if (e % 5 !== 0) continue;
-      const x = nx(nOf(Math.pow(10, e)));
-      E('line', { x1: x, y1: Y.mAxis - 4, x2: x, y2: Y.mAxis + 4, stroke: '#9aa0aa' });
-      E('text', { x, y: Y.mAxis + 17, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#7a828f' }, pow10(e) + (lang === 'ru' ? ' м' : ' m'));
-    }
-    E('text', { x: X0, y: Y.mAxis + 33, 'font-size': 12, fill: 'var(--muted)' }, L.axisM + ' ' + stTag('Г'));
-  }
-  // --- labels above the band (staggered)
-  const marks = [];
-  marks.push({ n: 0, text: L.lam + ' ' + stTag('А'), col: SCOL['А'], dash: true, anchor: 'start' });
-  for (const o of OBJ) {
-    const n = nOf(o.L);
-    if (o.id === 'obs' && n > NMAX + 1e-9) continue;
-    marks.push({ n, text: L.obj[o.id] + ' ' + stTag('Ф'), col: SCOL['Ф'] });
-  }
-  for (const p of PROBES) marks.push({ n: nOf(p.L), text: L.probeLbl[p.id] + ' ' + stTag('Ф'), col: SCOL['Ф'], bold: p.id === state.probe, note: p.id === 'slac' ? L.probeNote : null });
-  marks.push({ n: NMAX, text: L.Lam + ' ' + stTag('Г'), col: SCOL['Г'], dash: true, anchor: 'end' });
-  marks.sort((a, b) => a.n - b.n);
-  const levels = [[], [], [], [], [], []]; const lvH = 24; let minY = Y.band;
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#e6e8ec"/><line x1="0" y1="0" x2="0" y2="7" stroke="#a9afba" stroke-width="2.4"/></pattern>
+    <pattern id="hatch2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#c9cdd5" stroke-width="1.6"/></pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0d6e6e"/></marker></defs>`;
+  const xP = X(L_PARTON), DX = xP, xCopy = INV_ALPHA - DX, xHum = X(Lof('human'));
+  const human = state.view === 'human';
+
+  // ---- header: title + prediction (accent) ----
+  E('text', { x: X0, y: 30, 'font-size': 16, 'font-weight': 650 }, L.title);
+  const bx = 760, by = 42;
+  E('rect', { x: bx, y: by, width: 550, height: 66, fill: '#fff', stroke: '#b45f06', 'stroke-width': 1.4 });
+  E('text', { x: bx + 14, y: by + 22, 'font-size': 13.5, 'font-weight': 700, fill: 'var(--G)' }, L.predHead + ' ' + tag('Г'));
+  const f = E('text', { x: bx + 14, y: by + 52, 'font-size': 24, 'font-family': 'Cambria Math, Georgia, serif' }, 'Λ = λ · e');
+  E('tspan', { 'baseline-shift': 'super', 'font-size': 15 }, '1/α', f);
+  L.predNote.split(';  ').forEach((t, i) => E('text', { x: bx + 168, y: by + 38 + i * 16, 'font-size': 12, fill: 'var(--muted)' }, t));
+
+  // ---- marks above the band (text labels with leaders, staggered) ----
+  const yBand = 210, hBand = 34, yAx = yBand + hBand + 22;
+  const marks = [{ x: 0, t: L.lam + ' ' + tag('А'), c: COL['А'], a: 'start', dash: true }];
+  for (const id of LBL_ON_AXIS) { const x = X(Lof(id)); if (x > INV_ALPHA + 1e-6) continue; marks.push({ x, t: L.obj[id] + ' ' + tag('Ф'), c: COL['Ф'], a: x > INV_ALPHA - 2 ? 'end' : undefined }); }
+  marks.push({ x: xP, t: L.parton + ' ' + tag('Ф'), c: COL['Ф'], bold: true, sub: L.partonNote });
+  marks.push({ x: INV_ALPHA, t: L.Lam + ' ' + tag('Г'), c: COL['Г'], a: 'end', dash: true, bold: true });
+  marks.sort((a, b) => a.x - b.x);
+  const lv = [[], [], [], []], lvH = 22;
   for (const m of marks) {
-    const w = textW(m.text) + (m.note ? 0 : 0); const x = nx(m.n);
-    const xa = m.anchor === 'start' ? x : m.anchor === 'end' ? x - w : x - w / 2;
-    let lv = 0; while (lv < levels.length - 1 && levels[lv].some(([a, b]) => !(xa + w + 10 < a || xa > b + 10))) lv++;
-    levels[lv].push([xa, xa + w]); m.lv = lv; m.xa = xa; m.w = w;
+    const w = Math.max(tw(m.t), m.sub ? tw(m.sub, 11) : 0), x = px(m.x);
+    let xa = m.a === 'start' ? x - 4 : m.a === 'end' ? x - w + 4 : x - w / 2; xa = Math.min(Math.max(xa, 6), 1394 - w);
+    let k = 0; while (k < lv.length - 1 && lv[k].some(([a, b]) => !(xa + w + 12 < a || xa > b + 12))) k++;
+    lv[k].push([xa, xa + w]); m.k = k; m.xa = xa; m.w = w;
   }
   for (const m of marks) {
-    const x = nx(m.n), yl = Y.band - 16 - m.lv * lvH; minY = Math.min(minY, yl - 18);
-    E('line', { x1: x, y1: yl + 5, x2: x, y2: Y.axis, stroke: m.col, 'stroke-width': m.bold ? 2 : 1.2, 'stroke-dasharray': m.dash ? '5 3' : 'none', opacity: 0.9 });
-    E('circle', { cx: x, cy: Y.axis, r: 3.6, fill: m.dash ? '#fff' : m.col, stroke: m.col, 'stroke-width': 1.5 });
-    E('text', { x: m.xa, y: yl, 'font-size': 13, fill: m.col, 'font-weight': m.bold ? 700 : 500 }, m.text);
-    if (m.note) E('text', { x: m.xa + m.w / 2, y: yl + 13, 'text-anchor': 'middle', 'font-size': 10.5, fill: 'var(--muted)' }, '(' + m.note + ')');
+    const x = px(m.x), yl = yBand - 12 - m.k * lvH - (m.sub ? 12 : 0) - (m.k > 0 && marks.some(o => o.sub && o.k < m.k) ? 12 : 0);
+    E('line', { x1: x, y1: yl + 4 + (m.sub ? 12 : 0), x2: x, y2: yAx, stroke: m.c, 'stroke-width': m.bold ? 1.8 : 1, 'stroke-dasharray': m.dash ? '5 3' : 'none' });
+    E('circle', { cx: x, cy: yAx, r: 3.4, fill: m.dash ? '#fff' : m.c, stroke: m.c, 'stroke-width': 1.4 });
+    E('text', { x: m.xa, y: yl, 'font-size': 13, fill: m.c, 'font-weight': m.bold ? 700 : 500 }, m.t);
+    if (m.sub) E('text', { x: m.xa, y: yl + 13, 'font-size': 11, fill: 'var(--muted)' }, m.sub);
   }
-  // observable region beyond the edge
-  const nObs = nOf(OBS_R);
-  if (nObs > NMAX + 1e-9) {
-    E('line', { x1: X1, y1: Y.axis - 28, x2: X1 + 62, y2: Y.axis - 28, stroke: SCOL['Ф'], 'stroke-width': 1.6, 'marker-end': 'url(#arr)' });
-    E('text', { x: X1 + 66, y: Y.axis - 46, 'text-anchor': 'end', 'font-size': 12, fill: SCOL['Ф'] }, L.obsOut(dec(nObs - NMAX, 1)) + ' ' + stTag('Ф'));
+  const xObs = X(OBS_D);
+  if (xObs > INV_ALPHA + 1e-6) {
+    E('line', { x1: X1, y1: yBand + hBand / 2, x2: X1 + 70, y2: yBand + hBand / 2, stroke: COL['Ф'], 'stroke-width': 1.5, 'marker-end': 'url(#arr)' });
+    E('text', { x: X1 + 104, y: yBand + hBand + 15, 'text-anchor': 'end', 'font-size': 11.5, fill: COL['Ф'] }, L.obsOut(dec(xObs - INV_ALPHA, 1)));
   }
-  // --- HONC organizations at the very start: a short dashed bracket
-  const nIso = Math.log(22);
-  E('line', { x1: nx(0), y1: Y.axis - 18, x2: nx(nIso), y2: Y.axis - 18, stroke: SCOL['Д'], 'stroke-width': 3, 'stroke-dasharray': '4 2' });
-  // --- comparison rows
-  const dnG = nProbe;
-  let y = Y.rows;
-  const row = (n0, n1, style, label, labelCol) => {
-    const xa = nx(n0), xb = nx(n1);
-    const w = textW(label, 13), tx = Math.min(xa, 1392 - w);
-    E('text', { x: tx, y: y - 16, 'font-size': 13, fill: labelCol || 'var(--ink)' }, label);
-    if (style === 'grey') E('rect', { x: xa, y: y - 10, width: xb - xa, height: 15, fill: 'url(#hatch)', stroke: '#9aa0aa' });
-    else if (style === 'act') E('rect', { x: xa, y: y - 9, width: xb - xa, height: 12, fill: 'var(--F)', opacity: 0.85 });
-    else E('rect', { x: xa, y: y - 10, width: xb - xa, height: 15, fill: 'none', stroke: '#3b414c', 'stroke-width': 1.4, 'stroke-dasharray': '6 3' });
-    y += 44;
-  };
-  y += 14;
-  row(0, dnG, 'grey', L.rowGrey(dec(dnG, 1), dec(dnG / LN10, 1)));
-  y += 6;
-  for (const [a, b] of [['water', 'cloud'], ['bact', 'human']]) {
-    const A = OBJ.find(o => o.id === a), B = OBJ.find(o => o.id === b);
-    const na = nOf(A.L), nb = nOf(B.L), dn = nb - na;
-    row(na, nb, 'act', L.rowAct(L.obj[a], L.obj[b], dec(dn, 1), dec(dn / LN10, 1)), 'var(--F)');
-    const endL = A.L * Math.exp(dnG);
-    let best = null; for (const r of REF) { const d = Math.abs(Math.log10(endL / r.L)); if (d < 0.35 && (!best || d < best.d)) best = { r, d }; }
-    row(na, na + dnG, 'eq', L.rowEq(L.gen[a], sci(endL) + (lang === 'ru' ? ' м' : ' m'), best ? L.approx + L.ref[best.r.id] : ''));
-    y += 6;
+
+  // ---- band: grey zone | established organization ; copy of Δx at the right edge ----
+  E('rect', { x: px(0), y: yBand, width: px(xP) - px(0), height: hBand, fill: 'url(#hatch)', stroke: '#8e949f' });
+  E('text', { x: px(0) + 8, y: yBand + 15, 'font-size': 14, 'font-weight': 700, fill: '#2f343e' }, L.grey + ' ' + tag('О'));
+  E('text', { x: px(0) + 8, y: yBand + 29, 'font-size': 11, fill: '#2f343e' }, L.greyNote);
+  E('rect', { x: px(xP), y: yBand, width: px(Math.min(xObs, INV_ALPHA)) - px(xP), height: hBand, fill: '#e4f1ef', stroke: '#9fc9c4' });
+  { const avail = px(xCopy) - px(xP) - 16, full = L.exp + ' ' + tag('Ф'); E('text', { x: px((xP + xCopy) / 2), y: yBand + 21, 'text-anchor': 'middle', 'font-size': 13, fill: 'var(--F)' }, tw(full) <= avail ? full : L.expShort + ' ' + tag('Ф')); }
+  E('rect', { x: px(xCopy), y: yBand - 1, width: px(INV_ALPHA) - px(xCopy), height: hBand + 2, fill: 'url(#hatch2)', 'fill-opacity': .55, stroke: '#3b414c', 'stroke-width': 1.4, 'stroke-dasharray': '6 3' });
+  E('text', { x: px((xCopy + INV_ALPHA) / 2), y: yBand + 21, 'text-anchor': 'middle', 'font-size': 12.5, fill: '#2f343e', 'font-weight': 600 }, L.copy);
+  E('line', { x1: px(xP), y1: yBand - 4, x2: px(xP), y2: yAx, stroke: 'var(--F)', 'stroke-width': 2.2 });
+
+  // ---- main axis ----
+  E('line', { x1: X0, y1: yAx, x2: X1, y2: yAx, stroke: '#1d2330', 'stroke-width': 2 });
+  const tick = (x, label, bold) => { E('line', { x1: px(x), y1: yAx - 6, x2: px(x), y2: yAx + 6, stroke: '#1d2330', 'stroke-width': 1.3 }); if (label !== null) E('text', { x: px(x), y: yAx + 20, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': bold ? 700 : 400 }, label); };
+  if (!human) { for (let n = 0; n <= 130; n += 10) tick(n, String(n)); tick(INV_ALPHA, dec(INV_ALPHA, 3) + ' = 1/α', true); }
+  else {
+    for (let n = -70; n <= 60; n += 10) { const x = xHum + n; if (x < 2.5 || x > INV_ALPHA - 2.5) continue; tick(x, n > 0 ? '+' + n : n < 0 ? '−' + (-n) : '0', n === 0); }
+    tick(0, '−' + dec(xHum, 1), true); tick(INV_ALPHA, '+' + dec(INV_ALPHA - xHum, 1), true);
+    E('text', { x: px(xHum) - 14, y: yAx + 38, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 600 }, L.micro);
+    E('text', { x: px(xHum) + 14, y: yAx + 38, 'font-size': 12.5, 'font-weight': 600 }, L.macro);
   }
-  // inset: first steps from λ, magnified (HONC constructions — dashed)
-  { const ix0 = X0, ix1 = X0 + 460, imax = 4, ixn = n => ix0 + (ix1 - ix0) * n / imax, iy = y + 56;
-    E('text', { x: ix0, y: iy - 64, 'font-size': 13, 'font-weight': 650 }, L.inset);
-    E('line', { x1: ix0, y1: iy, x2: ix1, y2: iy, stroke: '#1d2330', 'stroke-width': 1.6 });
-    for (let n = 0; n <= imax; n++) { E('line', { x1: ixn(n), y1: iy - 4, x2: ixn(n), y2: iy + 4, stroke: '#1d2330' }); E('text', { x: ixn(n), y: iy + 18, 'text-anchor': 'middle', 'font-size': 12 }, String(n)); }
-    E('text', { x: ix1 + 8, y: iy + 4, 'font-size': 12, fill: 'var(--muted)' }, 'n');
-    HONC.forEach((h, i) => { const x = ixn(Math.log(h.r)), yy = iy - 10 - (i % 2) * 0; const col = SCOL[h.st];
-      E('line', { x1: x, y1: iy, x2: x, y2: iy - (i === 1 ? 34 : 16), stroke: col, 'stroke-width': 1.4, 'stroke-dasharray': '3 2' });
-      E('circle', { cx: x, cy: iy, r: 3.6, fill: '#fff', stroke: col, 'stroke-width': 1.5 });
-      const lbl = `${L.honc[h.id]} ${h.r === 1 ? 'λ' : dec(h.r, h.r < 2 ? 1 : 0) + 'λ'} ${stTag(h.st)}`;
-      E('text', { x: i === 2 ? x : x - 4, y: iy - 20 - (i === 1 ? 18 : 0), 'text-anchor': i === 2 ? 'middle' : 'start', 'font-size': 12.5, fill: col }, lbl); });
-    E('text', { x: ixn(3.2), y: iy + 34, 'font-size': 12, fill: SCOL['О'] }, L.honcRest + ' ' + stTag('О') + ' →');
-    y = iy + 46; }
-  // final height
-  svg.setAttribute('viewBox', `0 ${minY - 6} 1400 ${y + 4 - (minY - 6)}`);
-  // readouts
-  document.getElementById('lamRead').textContent = L.read(sci(state.lam, 2), dec(state.lam / LP, 0), sci(state.lam * K, 2));
+  E('text', { x: X0, y: yAx + 38, 'font-size': 12, fill: 'var(--muted)' }, human ? L.axisHuman : L.axisFloor);
+
+  // ---- decimal ruler ----
+  const yK = yAx + 64;
+  E('line', { x1: X0, y1: yK, x2: X1, y2: yK, stroke: '#8a93a3' });
+  const k0 = human ? xHum / LN10 : 0;
+  for (let k = Math.ceil(-k0 / 5) * 5; k * LN10 + k0 * LN10 <= INV_ALPHA + 1e-9; k += 5) {
+    const x = (k + k0) * LN10; if (x < -1e-9) continue;
+    E('line', { x1: px(x), y1: yK - 4, x2: px(x), y2: yK + 4, stroke: '#8a93a3' });
+    E('text', { x: px(x), y: yK + 16, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#5d6676' }, '10' + sup(k));
+  }
+  E('text', { x: X0, y: yK + 31, 'font-size': 11.5, fill: 'var(--muted)' }, human ? L.axisKH : L.axisK);
+
+  // ---- metres ruler ----
+  const yM = yK + 52;
+  E('line', { x1: X0, y1: yM, x2: X1, y2: yM, stroke: '#c4c9d2', 'stroke-dasharray': '4 3' });
+  for (let e = Math.ceil(Math.log10(lam())); e <= Math.floor(Math.log10(lam() * K)); e++) {
+    if (e % 5) continue; const x = X(10 ** e);
+    E('line', { x1: px(x), y1: yM - 4, x2: px(x), y2: yM + 4, stroke: '#9aa0aa' });
+    E('text', { x: px(x), y: yM + 16, 'text-anchor': 'middle', 'font-size': 11, fill: '#7a828f' }, '10' + sup(e) + (lang === 'ru' ? ' м' : ' m'));
+  }
+  E('text', { x: X0, y: yM + 31, 'font-size': 11.5, fill: 'var(--muted)' }, L.axisM);
+
+  // ---- comparison rows on the same scale ----
+  let y = yM + 74;
+  const lab = (x, yy, s, a = {}) => E('text', { x, y: yy, 'font-size': 13, ...a }, s);
+  // 1. grey zone
+  E('rect', { x: px(0), y: y - 9, width: px(xP) - px(0), height: 14, fill: 'url(#hatch)', stroke: '#8e949f' });
+  lab(px(xP) + 10, y + 3, L.r1(dec(DX, 2), dec(DX / LN10, 1)));
+  // 2. same interval from the edge
+  y += 34;
+  E('rect', { x: px(xCopy), y: y - 9, width: px(INV_ALPHA) - px(xCopy), height: 14, fill: 'url(#hatch2)', stroke: '#3b414c', 'stroke-width': 1.3, 'stroke-dasharray': '6 3' });
+  const s2 = L.r2(dec(DX, 2), sci(lam() * K * Math.exp(-DX)) + (lang === 'ru' ? ' м' : ' m'));
+  lab(px(xCopy) - 10 - tw(s2), y + 3, s2);
+  // equality guides
+  for (const xx of [0, xP]) E('line', { x1: px(xx), y1: y - 40, x2: px(xx), y2: y - 30, stroke: '#8e949f' });
+  // 3. molecule → drop → cloud
+  y += 46;
+  const xw = X(Lof('water')), xd = X(Lof('drop')), xc = X(Lof('cloud'));
+  lab(px(xw), y - 16, L.r3, { 'font-weight': 650 });
+  E('rect', { x: px(xw), y: y - 7, width: px(xd) - px(xw), height: 10, fill: '#7fa7c9' });
+  E('rect', { x: px(xd), y: y - 7, width: px(xc) - px(xd), height: 10, fill: '#3f6f99' });
+  for (const [xx, t, a, dy] of [[xw, L.r3a, 'end', 20], [xd, L.r3b, 'start', 36], [xc, L.r3c, 'start', 20]]) {
+    E('line', { x1: px(xx), y1: y - 11, x2: px(xx), y2: y + dy - 10, stroke: '#1d2330', 'stroke-width': 1.3 });
+    E('text', { x: px(xx) + (a === 'start' ? 4 : 4), y: y + dy, 'text-anchor': a === 'end' ? 'end' : 'start', 'font-size': 11.5, fill: '#33506b' }, t);
+  }
+  lab(px(xc) + 10, y + 3, L.r3n(dec(xd - xw, 1), dec(xc - xd, 1), dec(xc - xw, 1)) + ` (${dec((xc - xw) / LN10, 1)} ${lang === 'ru' ? 'порядка' : 'orders'})`, { fill: '#33506b' });
+  // 4. cell → Galaxy
+  y += 66;
+  const xce = X(Lof('cell')), xg = X(Lof('galaxy'));
+  E('path', { d: `M${px(xce)},${y - 7} L${px(xce)},${y} L${px(xg)},${y} L${px(xg)},${y - 7}`, fill: 'none', stroke: '#5d6676', 'stroke-width': 1.5 });
+  lab((px(xce) + px(xg)) / 2, y + 17, L.r4(dec(xg - xce, 1), dec((xg - xce) / LN10, 0)), { 'text-anchor': 'middle', fill: '#3b414c' });
+
+  // ---- footer ----
+  y += 44;
+  E('text', { x: X0, y, 'font-size': 11.5, fill: 'var(--muted)', 'xml:space': 'preserve' }, L.legend);
+  E('text', { x: X1 + 100, y, 'text-anchor': 'end', 'font-size': 11.5, fill: 'var(--muted)' }, state.cal === 'lp' ? L.calNoteLp : L.calNote);
+  svg.setAttribute('viewBox', `0 0 1400 ${y + 14}`);
 }
 
-// ================= HONC first-steps inset is in the notes (positions in λ) =================
+// ================= NOTES (outside the frame) =================
 function notes() {
-  const L = T[lang];
-  const honc = HONC.map(h => `${L.honc[h.id]} ≈ ${h.r === 1 ? '' : dec(h.r, h.r < 2 ? 1 : 0)}λ (n = ${dec(Math.log(h.r), 2)}) <span class="st" style="color:${SCOL[h.st]}">${stTag(h.st)}</span>`).join(' · ');
-  document.getElementById('notes').innerHTML = L.notes.map(t => `<div>${t}</div>`).join('') +
-    `<div style="grid-column:1/3"><b>${L.honcBand}</b> <span style="color:var(--D)">(${lang === 'ru' ? 'штриховая синяя метка у λ' : 'dashed blue mark at λ'})</span>: ${honc}. ${L.honcRest} <span class="st" style="color:var(--O)">${stTag('О')}</span>.</div>`;
-}
-
-// ================= numbers drawer (for Claude_A's check) =================
-function numbers() {
-  const ru = lang === 'ru';
+  const ru = lang === 'ru', xP = X(L_PARTON);
   const rows = [
-    ['1/α', dec(INV_ALPHA, 9), 'Ф', 'CODATA 2022 (низкоэнергетическое значение)'],
-    ['Λ/λ = e^{1/α}', sci(K, 4) + ' ; log₁₀ = ' + dec(INV_ALPHA / LN10, 3), 'Г', ru ? 'гипотеза Автора; Клод_А, CLAUDE_A_ALPHA_SCALES… §1' : 'Author\'s hypothesis; Claude_A §1'],
-    ['ℓ_P', sci(LP, 6) + ' м', 'Ф', 'CODATA 2022'],
-    [ru ? 'радиус видимой области' : 'observable radius', sci(OBS_R, 1) + ' м', 'Ф', ru ? 'Клод_А §2.1' : 'Claude_A §2.1'],
-    ['λ (Λ = R_obs)', sci(PRESETS[1].lam, 3) + ' м = ' + dec(PRESETS[1].lam / LP, 1) + ' ℓ_P', 'Г', ru ? 'обратное прочтение, Клод_А §2.2' : 'reverse reading, Claude_A §2.2'],
-    ['λ (Λ = 2R_obs)', sci(PRESETS[2].lam, 3) + ' м = ' + dec(PRESETS[2].lam / LP, 1) + ' ℓ_P', 'Г', ru ? 'то же' : 'same'],
-    [ru ? 'партоны: разрешение SLAC–MIT' : 'partons: SLAC–MIT resolution', '7,9·10⁻¹⁷ м', 'Ф', ru ? 'ħc/Q при Q² ≈ 6 ГэВ²: E = 7–17 ГэВ, θ = 6° и 10° (Breidenbach et al., SLAC-PUB-650, 1969), W ≥ 2 ГэВ — ПРОВЕРИТЬ' : 'ħc/Q at Q² ≈ 6 GeV²: E = 7–17 GeV, θ = 6°, 10° (SLAC-PUB-650, 1969), W ≥ 2 GeV — TO CHECK'],
-    [ru ? 'граница зондирования сегодня' : 'probing limit today', '0,43·10⁻¹⁸ м', 'Ф', ru ? 'ZEUS, Phys. Lett. B 757 (2016) 468: эффективный радиус кварка < 0,43·10⁻¹⁶ см (95% CL). Ограничения LHC по контактным взаимодействиям могут быть строже — ПРОВЕРИТЬ' : 'ZEUS, PLB 757 (2016) 468: effective quark radius < 0.43·10⁻¹⁶ cm (95% CL). LHC contact-interaction limits may be stricter — TO CHECK'],
-    [ru ? 'протон (зарядовый радиус)' : 'proton (charge radius)', '0,84·10⁻¹⁵ м', 'Ф', 'CODATA 2022'],
-    [ru ? 'молекула воды' : 'water molecule', '2,8·10⁻¹⁰ м', 'Ф', ru ? 'типичный размер' : 'typical size'],
-    [ru ? 'бактерия (E. coli)' : 'bacterium (E. coli)', '2·10⁻⁶ м', 'Ф', ru ? 'типичная длина' : 'typical length'],
-    [ru ? 'человек' : 'human', '1,7 м', 'Ф', ''], [ru ? 'облако' : 'cloud', '10³ м', 'Ф', ru ? 'кучевое, порядок' : 'cumulus, order'],
-    [ru ? 'Галактика' : 'Galaxy', '10²¹ м', 'Ф', ru ? 'диаметр диска, порядок' : 'disk diameter, order'],
-    [ru ? 'квантрон / латчер / изотропия 1%' : 'quantron / latcher / 1% isotropy', '1 λ / 1,5 λ / 22 λ', 'А / Д / Д', 'part_2 §1.5, §2.3; Клод_А §5 (L/λ ≈ 22, §3.13)'],
+    ['1/α', '137,035 999 177', '[Ф]', 'CODATA 2022, низкоэнергетическое значение'],
+    ['Λ/λ = e^{1/α}', '3,27·10⁵⁹ (59,51 порядка)', '[Г]', ru ? 'гипотеза Автора' : "Author's hypothesis"],
+    ['λ', sci(lam(), 3) + ' м = ' + (lam() / LP).toFixed(1) + ' ℓ_P', ru ? 'калибровка' : 'calibration', ru ? 'выбрана в панели; СОГЛАСОВАТЬ С КЛОДОМ_А. Калибровка по наблюдаемому размеру — не предсказание' : 'chosen in the bar; TO AGREE WITH CLAUDE_A'],
+    [ru ? 'партонный рубеж' : 'parton frontier', '7,9·10⁻¹⁷ м, x = ' + xP.toFixed(2), '[Ф]', ru ? 'разрешение SLAC–MIT (1968–69): ħc/Q при Q² ≈ 6 ГэВ²; не размер партона. СОГЛАСОВАТЬ С КЛОДОМ_А' : 'SLAC–MIT resolution: ħc/Q at Q² ≈ 6 GeV²; TO AGREE WITH CLAUDE_A'],
+    ['HERA (ZEUS 2016)', '0,43·10⁻¹⁸ м, x = ' + X(L_HERA).toFixed(2), '[Ф]', ru ? 'ограничение на эффективный радиус кварка; не структурная остановка, в кадр не вынесено' : 'limit on the effective quark radius; kept out of the frame'],
+    [ru ? 'серая зона' : 'grey zone', 'Δx = ' + xP.toFixed(3), '[Д]', ''],
+    [ru ? 'копия от края' : 'copy from the edge', 'x = ' + (INV_ALPHA - xP).toFixed(3) + ' … 137,036; L = ' + sci(lam() * K * Math.exp(-xP), 2) + ' м', '[Д]', ''],
   ];
-  document.getElementById('numBody').innerHTML = `<h3>${ru ? 'Числа и источники — на проверку Клоду_А' : 'Numbers and sources — for Claude_A to check'}</h3>
-    <table><tr><th>${ru ? 'величина' : 'quantity'}</th><th>${ru ? 'значение' : 'value'}</th><th>${ru ? 'статус' : 'status'}</th><th>${ru ? 'источник' : 'source'}</th></tr>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table>
-    <p>${ru ? 'Позиция объекта: n = ln(L/λ). Равный интервал: L_конец = L_начало · e^{Δn_серой}. Всё считается в странице, приближённых изображений нет.' : 'Object position: n = ln(L/λ). Equal interval: L_end = L_start · e^{Δn_grey}. Everything is computed in the page; nothing is drawn approximately.'}</p>`;
+  document.getElementById('notesBody').innerHTML = `<h3>${ru ? 'Научные примечания (вне кадра)' : 'Scientific notes (outside the frame)'}</h3>
+    <table>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table>
+    <h4>${ru ? 'Характерные размеры [Ф] (диаметры; человек — рост)' : 'Characteristic sizes [F]'}</h4>
+    <table>${OBJ.map(o => `<tr><td>${T[lang].obj[o.id]}</td><td>${sci(o.L, 2)} м</td><td>x = ${X(o.L).toFixed(2)}</td></tr>`).join('')}</table>
+    <p>${ru ? 'Интервалы между реальными объектами от калибровки λ не зависят; от неё зависят положение серой зоны и её копии у края. Все длины считаются в странице.' : 'Intervals between real objects do not depend on λ; the grey zone and its copy do. All lengths are computed in the page.'}</p>
+    <h4>${ru ? 'Источники' : 'Sources'}</h4><ul><li>book/draft/Architecture_Archetypal_Universes.md, гл. 2, «Здесь нужны: 1. Рисунок…»</li><li>CLAUDE_A_ALPHA_SCALES_AND_TEXT_CHECK_2026-12-02.md</li><li>CODATA 2022; Breidenbach et al., SLAC-PUB-650 (1969); ZEUS, PLB 757 (2016) 468</li></ul>`;
 }
 
-// ================= controls =================
-const lamSlider = document.getElementById('lam');
-const toSlider = lam => Math.round(1000 * Math.log(lam / LAM_MIN) / Math.log(LAM_MAX / LAM_MIN));
-const fromSlider = v => LAM_MIN * Math.pow(LAM_MAX / LAM_MIN, v / 1000);
-lamSlider.addEventListener('input', () => { state.lam = fromSlider(+lamSlider.value); refreshPresets(); draw(); });
-function refreshPresets() { document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', Math.abs(Math.log(state.lam / PRESETS.find(p => p.id === b.dataset.id).lam)) < 1e-3)); }
-function controls() {
+// ================= CONTROLS =================
+function ui() {
   const L = T[lang];
-  for (const id of ['lLam', 'lProbe']) document.getElementById(id).textContent = L[id];
-  document.getElementById('bM').textContent = L.bM; document.getElementById('bNum').textContent = L.bNum; document.getElementById('bClean').textContent = L.bClean;
-  document.getElementById('presets').innerHTML = PRESETS.map(p => `<button class="t" data-id="${p.id}">${L[p.key]}</button>`).join('');
-  document.querySelectorAll('#presets button').forEach(b => b.onclick = () => { state.lam = PRESETS.find(p => p.id === b.dataset.id).lam; lamSlider.value = toSlider(state.lam); refreshPresets(); draw(); });
-  document.getElementById('probeBtns').innerHTML = PROBES.map(p => `<button class="t" data-id="${p.id}" aria-pressed="${p.id === state.probe}">${L[p.key]}</button> `).join('');
-  document.querySelectorAll('#probeBtns button').forEach(b => b.onclick = () => { state.probe = b.dataset.id; controls(); draw(); });
-  document.getElementById('h1').textContent = L.h1; document.getElementById('sub').textContent = L.sub;
-  document.getElementById('bLang').textContent = lang === 'ru' ? 'EN' : 'RU'; document.documentElement.lang = lang; document.title = L.h1 + ' · HONC';
-  refreshPresets(); notes(); numbers();
+  for (const id of ['lView', 'lCal']) document.getElementById(id).textContent = L[id];
+  document.getElementById('vFloor').textContent = L.vFloor; document.getElementById('vHuman').textContent = L.vHuman;
+  document.getElementById('vFloor').setAttribute('aria-pressed', state.view === 'floor'); document.getElementById('vHuman').setAttribute('aria-pressed', state.view === 'human');
+  document.getElementById('cal').innerHTML = CAL.map(c => `<button class="t" data-id="${c.id}" aria-pressed="${c.id === state.cal}">${L[c.key]}</button>`).join(' ');
+  document.querySelectorAll('#cal button').forEach(b => b.onclick = () => { state.cal = b.dataset.id; ui(); draw(); notes(); });
+  document.getElementById('bNotes').textContent = L.notes; document.getElementById('bShot').textContent = L.shot;
+  document.getElementById('bLang').textContent = lang === 'ru' ? 'EN' : 'RU'; document.documentElement.lang = lang;
 }
-document.getElementById('bLang').onclick = () => { lang = lang === 'ru' ? 'en' : 'ru'; controls(); draw(); };
-document.getElementById('bM').onclick = e => { state.metres = !state.metres; e.target.setAttribute('aria-pressed', state.metres); draw(); };
-document.getElementById('bNum').onclick = () => document.getElementById('dNum').classList.toggle('on');
-document.getElementById('xNum').onclick = () => document.getElementById('dNum').classList.remove('on');
-document.getElementById('bClean').onclick = () => document.body.classList.toggle('clean');
-lamSlider.value = toSlider(state.lam);
-controls(); draw();
-window.__SCALE = () => ({ lam: state.lam, nProbe: nOf(PROBES.find(p => p.id === state.probe).L) });
+document.getElementById('vFloor').onclick = () => { state.view = 'floor'; ui(); draw(); };
+document.getElementById('vHuman').onclick = () => { state.view = 'human'; ui(); draw(); };
+document.getElementById('bLang').onclick = () => { lang = lang === 'ru' ? 'en' : 'ru'; ui(); draw(); notes(); };
+document.getElementById('bNotes').onclick = () => document.getElementById('dNotes').classList.toggle('on');
+document.getElementById('xNotes').onclick = () => document.getElementById('dNotes').classList.remove('on');
+document.getElementById('bShot').onclick = () => document.body.classList.add('shot');
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('shot'); });
+ui(); draw(); notes();
 </script>
 </body>
 </html>
